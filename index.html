@@ -1,0 +1,2011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tocktify — Your Social Commerce Empire</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Figtree:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   RESET & BASE
+   ═══════════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:'Figtree',system-ui,sans-serif;
+  overflow-x:hidden;-webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* ── Grain texture overlay ── */
+body::after{
+  content:'';position:fixed;inset:0;z-index:9998;pointer-events:none;
+  opacity:.035;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat:repeat;background-size:200px;
+}
+
+:root{
+  --bg:#060606;
+  --s1:#0A0A0A;--s2:#0F0F0E;--s3:#161614;--s4:#1E1E1B;--s5:#262622;
+  --border:rgba(244,241,235,0.06);
+  --border-hi:rgba(244,241,235,0.12);
+  --border-brand:rgba(124,58,237,0.15);
+  --text:#F4F1EB;
+  --muted:rgba(244,241,235,0.5);
+  --faint:rgba(244,241,235,0.06);
+  --accent:#8B5CF6;
+  --accent-light:#C4B5FD;
+  --accent-bright:#A78BFA;
+  --accent-bg:rgba(139,92,246,0.07);
+  --accent-bdr:rgba(139,92,246,0.22);
+  --emerald:#3DCC7A;
+  --emerald-soft:rgba(61,204,122,0.08);
+  --coral:#E8735A;
+  --radius:10px;--radius-lg:16px;--radius-xl:24px;
+  --nav-h:64px;
+  --wrap:1200px;
+  --on-accent:#060606;
+  --nav-bg:rgba(6,6,6,0.88);
+  --card-shadow:none;
+  --card-border:1px solid var(--border);
+}
+
+/* ── Light Theme (Shopify-inspired) ── */
+@media(prefers-color-scheme:light){
+  :root{
+    --bg:#FAFAF8;
+    --s1:#F5F5F2;--s2:#EFEFE9;--s3:#E8E8E2;--s4:#DDDDD6;--s5:#D0D0C8;
+    --border:rgba(20,20,15,0.07);
+    --border-hi:rgba(20,20,15,0.14);
+    --border-brand:rgba(124,58,237,0.18);
+    --text:#1A1A17;
+    --muted:rgba(20,20,15,0.55);
+    --faint:rgba(20,20,15,0.04);
+    --accent:#8B5CF6;
+    --accent-light:#7C3AED;
+    --accent-bright:#6D28D9;
+    --accent-bg:rgba(139,92,246,0.06);
+    --accent-bdr:rgba(139,92,246,0.18);
+    --emerald:#16A34A;
+    --emerald-soft:rgba(22,163,74,0.08);
+    --coral:#DC2626;
+    --on-accent:#FFFFFF;
+    --nav-bg:rgba(250,250,248,0.92);
+    --card-shadow:0 1px 3px rgba(0,0,0,0.04),0 4px 16px rgba(0,0,0,0.03);
+    --card-border:1px solid rgba(20,20,15,0.06);
+  }
+  body::after{opacity:.018;mix-blend-mode:multiply}
+  /* Vivid hero needs no video filter override */
+  .nav.on{box-shadow:0 1px 3px rgba(0,0,0,0.06)}
+  /* Hero pitch text uses theme colors (no longer over dark video) */
+  .bento,.pulse-grid,.flow-trio,.pricing-grid{background:transparent;border-color:rgba(20,20,15,0.08)}
+  .bento-card,.pulse-card,.flow-card,.pc{border:var(--card-border);box-shadow:var(--card-shadow)}
+  .bento-card:hover,.pulse-card:hover,.flow-card:hover,.pc:hover{box-shadow:0 2px 8px rgba(0,0,0,0.06),0 8px 24px rgba(0,0,0,0.04)}
+  .pay-logo{box-shadow:0 1px 3px rgba(0,0,0,0.06);border-color:rgba(20,20,15,0.08)}
+  .store-row,.aff-row,.zone,.ord,.flow-sms{background:var(--s1);border-color:rgba(20,20,15,0.08)}
+  .store-row:hover,.aff-row:hover,.zone:hover,.ord:hover,.flow-sms:hover{background:var(--s2)}
+  .feed-fade{background:linear-gradient(to top,var(--s1),transparent) !important}
+  ::selection{color:var(--on-accent)}
+}
+
+::selection{background:rgba(139,92,246,0.25);color:var(--text)}
+::-webkit-scrollbar{width:2px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--s5);border-radius:2px}
+
+/* ── Typography ── */
+h1,h2,h3,.display,.brand-text{
+  font-family:'Bricolage Grotesque',system-ui,sans-serif;
+  font-variation-settings:'opsz' 72;
+}
+.serif{font-family:'Cormorant Garamond',Georgia,serif}
+
+/* ── Layout ── */
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 clamp(1.25rem,4vw,3.5rem)}
+
+/* ── Progress bar ── */
+#bar{position:fixed;top:0;left:0;height:1px;background:linear-gradient(90deg,var(--accent),var(--accent-light));width:0%;z-index:9999;transition:width .08s linear}
+
+/* ── SVG icon base ── */
+.ico{width:20px;height:20px;flex-shrink:0}
+.ico-lg{width:28px;height:28px}
+.ico-xl{width:36px;height:36px}
+
+/* ═══════════════════════════════════════════
+   NAV
+   ═══════════════════════════════════════════ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  height:var(--nav-h);display:flex;align-items:center;
+  padding:0 clamp(1.25rem,4vw,3.5rem);
+  transition:background-color .4s,border-color .4s,backdrop-filter .4s;
+  border-bottom:1px solid transparent;
+}
+.nav.on{
+  background-color:var(--nav-bg);
+  backdrop-filter:blur(24px) saturate(1.2);
+  -webkit-backdrop-filter:blur(24px) saturate(1.2);
+  border-bottom-color:var(--border);
+}
+.nav-inner{width:100%;max-width:var(--wrap);margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#F4F1EB;transition:color .4s}
+.logo img{height:30px;width:auto;display:block}
+.logo-fallback{
+  width:30px;height:30px;background:linear-gradient(135deg,var(--accent),var(--accent-light));
+  border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  color:var(--on-accent);
+}
+.logo-fallback svg{width:15px;height:15px}
+.brand-text{font-size:1.05rem;font-weight:700;letter-spacing:-.03em;font-variation-settings:'opsz' 24}
+.nav-links{
+  display:flex;align-items:center;gap:2.25rem;
+  position:absolute;left:50%;transform:translateX(-50%);
+}
+/* Nav default: white text (over hero video) */
+.nav-links a{color:rgba(244,241,235,0.6);text-decoration:none;font-size:.8rem;font-weight:500;letter-spacing:.01em;transition:color .4s}
+.nav-links a:hover{color:#F4F1EB}
+.nav-cta{
+  font-size:.8rem;font-weight:600;padding:.5rem 1.15rem;
+  border-radius:8px;border:1px solid rgba(244,241,235,0.2);
+  color:#F4F1EB;text-decoration:none;transition:.25s;letter-spacing:.01em;
+  background:rgba(244,241,235,0.08);
+}
+.nav-cta:hover{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+/* Nav scrolled: switch to theme colors */
+.nav.on .logo{color:var(--text)}
+.nav.on .nav-links a{color:var(--muted)}
+.nav.on .nav-links a:hover{color:var(--text)}
+.nav.on .nav-cta{color:var(--accent-light);border-color:var(--accent-bdr);background:var(--accent-bg)}
+@media(max-width:900px){.nav-links{display:none}}
+
+/* ═══════════════════════════════════════════
+   ACT 1 — THE OPENING
+   ═══════════════════════════════════════════ */
+
+/* ── Hero ── */
+.hero{
+  position:relative;height:70vh;min-height:420px;max-height:600px;
+  display:flex;align-items:flex-end;
+  overflow:hidden;
+}
+.hero video{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;z-index:0;
+}
+/* Vivid hero — no dark filter, just a subtle bottom fade to blend into page */
+.hero-vivid video{filter:brightness(1) contrast(1.05)}
+.hero-ov{display:none}
+.hero-ov-bottom{
+  position:absolute;bottom:0;left:0;right:0;height:120px;z-index:1;
+  background:linear-gradient(to top,var(--bg),transparent);
+}
+/* Hero bar — headline + CTA bridge */
+.hero-bar{
+  border-bottom:1px solid var(--border);
+  padding:clamp(1rem,2vw,1.5rem) 0;
+}
+.hero-bar-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:clamp(1.5rem,3vw,3rem);flex-wrap:wrap;
+}
+.hero-bar-h1{
+  font-family:'Bricolage Grotesque',system-ui,sans-serif;
+  font-size:clamp(1.5rem,3.5vw,2.75rem);
+  font-weight:800;letter-spacing:-.04em;line-height:1.1;
+  font-variation-settings:'opsz' 72;
+}
+.hero-bar-h1 em{
+  font-style:normal;
+  background:linear-gradient(135deg,var(--accent),var(--accent-light));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-bar-ctas{display:flex;align-items:center;gap:.75rem;flex-shrink:0}
+@media(max-width:600px){
+  .hero-bar-inner{justify-content:center;text-align:center;flex-direction:column}
+  .hero-bar-ctas{justify-content:center}
+}
+.hero-body{
+  position:relative;z-index:3;width:100%;
+  max-width:var(--wrap);margin:0 auto;
+  padding:0 clamp(1.25rem,4vw,3.5rem) clamp(4rem,8vw,7rem);
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:.65rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:2rem;
+  opacity:0;animation:fadeUp .8s .2s cubic-bezier(.16,1,.3,1) both;
+}
+.hero-dot{
+  width:5px;height:5px;border-radius:50%;
+  background:var(--accent);box-shadow:0 0 10px var(--accent);
+  animation:glow 2s ease infinite;
+}
+@keyframes glow{0%,100%{box-shadow:0 0 6px var(--accent)}50%{box-shadow:0 0 18px var(--accent)}}
+
+.hero-h1{
+  font-size:clamp(3.2rem,9vw,8.5rem);
+  font-weight:800;line-height:.9;letter-spacing:-.05em;
+  max-width:12ch;margin-bottom:2rem;
+  font-variation-settings:'opsz' 96;
+  opacity:0;animation:fadeUp 1s .35s cubic-bezier(.16,1,.3,1) both;
+}
+.hero-h1 em{
+  font-style:normal;
+  background:linear-gradient(135deg,var(--accent),var(--accent-light));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.hero-sub{
+  font-size:clamp(.9rem,1.6vw,1.1rem);color:var(--muted);
+  max-width:440px;line-height:1.75;font-weight:400;margin-bottom:2.5rem;
+  opacity:0;animation:fadeUp 1s .5s cubic-bezier(.16,1,.3,1) both;
+}
+.hero-btns{
+  display:flex;align-items:center;gap:.875rem;flex-wrap:wrap;
+  opacity:0;animation:fadeUp 1s .65s cubic-bezier(.16,1,.3,1) both;
+}
+.btn-a{
+  display:inline-flex;align-items:center;gap:8px;
+  background:linear-gradient(135deg,var(--accent),#7C3AED);color:var(--on-accent);
+  padding:.8rem 1.6rem;border-radius:10px;
+  font-weight:700;font-size:.9rem;text-decoration:none;
+  transition:transform .25s,box-shadow .25s;letter-spacing:-.01em;
+  box-shadow:0 0 0 0 rgba(139,92,246,0);
+}
+.btn-a:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(139,92,246,0.2)}
+.btn-a svg{transition:transform .25s}
+.btn-a:hover svg{transform:translateX(3px)}
+.btn-b{
+  display:inline-flex;align-items:center;gap:8px;
+  color:var(--text);padding:.8rem 1.6rem;border-radius:10px;
+  font-weight:600;font-size:.9rem;text-decoration:none;
+  border:1px solid var(--border-hi);transition:.25s;
+}
+.btn-b:hover{border-color:rgba(244,241,235,.2);background:var(--faint)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+
+/* ── Stats Strip (integrated with hero) ── */
+.stats-strip{
+  position:relative;z-index:3;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+.stats-inner{
+  max-width:var(--wrap);margin:0 auto;
+  display:grid;grid-template-columns:repeat(4,1fr);
+}
+@media(max-width:680px){.stats-inner{grid-template-columns:1fr 1fr}}
+.stat{
+  padding:clamp(1.5rem,3vw,2.5rem) clamp(1.25rem,3vw,2.5rem);
+  border-right:1px solid var(--border);
+  transition:background .3s;
+}
+.stat:last-child{border-right:none}
+.stat:hover{background:var(--faint)}
+@media(max-width:680px){
+  .stat:nth-child(2){border-right:none}
+  .stat:nth-child(1),.stat:nth-child(2){border-bottom:1px solid var(--border)}
+}
+.stat-num{
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-size:clamp(2.5rem,5vw,4rem);font-weight:800;
+  letter-spacing:-.06em;line-height:1;
+  font-variation-settings:'opsz' 96;
+}
+.stat-num .hi{
+  background:linear-gradient(135deg,var(--accent),var(--accent-light));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.stat-label{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin-top:.5rem}
+.stat-desc{font-size:.75rem;color:var(--muted);opacity:.6;margin-top:.15rem}
+
+/* ── Section shared ── */
+.section-rule{
+  display:flex;align-items:center;gap:12px;margin-bottom:1.25rem;
+}
+.section-rule::before{content:'';width:24px;height:1px;background:var(--accent)}
+.section-tag{
+  font-size:.6rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--accent);
+}
+.h2{
+  font-size:clamp(2rem,4vw,3.5rem);font-weight:800;
+  letter-spacing:-.04em;line-height:1.05;
+  font-variation-settings:'opsz' 72;
+}
+.h2 em{
+  font-style:normal;
+  background:linear-gradient(135deg,var(--accent),var(--accent-light));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.body-txt{
+  font-size:clamp(.85rem,1.4vw,1rem);color:var(--muted);
+  line-height:1.75;font-weight:400;max-width:440px;margin-top:.875rem;
+}
+.check-list{list-style:none;display:flex;flex-direction:column;gap:.75rem;margin-top:1.5rem}
+.check-list li{
+  display:flex;align-items:flex-start;gap:.75rem;
+  font-size:.85rem;color:var(--muted);line-height:1.6;
+}
+.check-list li svg{flex-shrink:0;margin-top:3px;color:var(--accent)}
+
+/* ═══════════════════════════════════════════
+   THE FLOW — Post → Sell → Get Paid
+   ═══════════════════════════════════════════ */
+.flow-section{
+  padding:clamp(3.5rem,6vw,5.5rem) 0;
+  border-bottom:1px solid var(--border);
+}
+.flow-header{text-align:center;margin-bottom:clamp(2rem,4vw,3.5rem)}
+.flow-trio{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;background:var(--border);
+  border:1px solid var(--border);border-radius:var(--radius-xl);
+  overflow:hidden;
+}
+@media(max-width:800px){.flow-trio{grid-template-columns:1fr}}
+.flow-card{
+  background:var(--s1);
+  padding:clamp(1.5rem,2.5vw,2rem);
+  position:relative;overflow:hidden;
+  transition:background .35s;
+  display:flex;flex-direction:column;
+}
+.flow-card:hover{background:var(--s2)}
+.flow-step{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:.55rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:.75rem;
+  padding:3px 10px;border-radius:50px;
+  background:var(--accent-bg);border:1px solid var(--accent-bdr);
+}
+.flow-title{
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-size:clamp(1rem,1.8vw,1.25rem);font-weight:800;
+  letter-spacing:-.03em;margin-bottom:.35rem;
+}
+.flow-desc{font-size:.75rem;color:var(--muted);line-height:1.6;margin-bottom:1rem}
+
+/* Flow card: Payout compact */
+.flow-payout-amount{
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-size:clamp(2.5rem,5vw,3.5rem);font-weight:800;
+  letter-spacing:-.06em;line-height:1;
+  background:linear-gradient(135deg,var(--accent),var(--accent-light));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  font-variation-settings:'opsz' 96;
+  margin:.75rem 0 .5rem;
+}
+.flow-payout-sub{font-size:.7rem;color:var(--muted)}
+.flow-payout-feats{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1rem}
+.flow-payout-feat{display:flex;align-items:center;gap:.35rem;font-size:.65rem;color:var(--muted)}
+.flow-payout-feat svg{color:var(--accent)}
+
+/* Flow card: Bank SMS notifications */
+.flow-sms-list{
+  display:flex;flex-direction:column;gap:6px;margin-top:.75rem;
+  flex:1;
+}
+.flow-sms{
+  background:var(--s3);border:1px solid var(--border);
+  border-radius:var(--radius);padding:.6rem .75rem;
+  font-family:'Figtree',monospace,sans-serif;
+  animation:smsSlide .4s ease;
+  transition:border-color .25s;
+}
+.flow-sms:hover{border-color:var(--border-hi)}
+.flow-sms-amount{
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-size:.85rem;font-weight:800;color:var(--emerald);
+  letter-spacing:-.02em;
+}
+.flow-sms-body{font-size:.5rem;color:var(--muted);line-height:1.5;margin-top:3px}
+.flow-sms-meta{font-size:.45rem;color:rgba(244,241,235,0.3);margin-top:3px}
+@keyframes smsSlide{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+
+/* Flow card: TikTok video frame */
+.flow-card-video{padding:clamp(1rem,2vw,1.5rem) !important}
+.flow-card .tiktok-frame{flex:1;display:flex;flex-direction:column}
+.flow-card .feed-list{flex:1;max-height:none}
+.flow-card .flow-sms-list{margin-top:auto}
+
+/* Flow pipeline — animated pulse dots */
+.flow-trio{position:relative}
+.flow-pipeline{
+  position:absolute;top:0;left:5%;right:5%;height:3px;z-index:3;
+  transform:translateY(-50%);
+}
+.flow-pipeline-track{
+  position:absolute;inset:0;
+  background:var(--border-hi);
+  border-radius:2px;
+}
+/* Dashed overlay */
+.flow-pipeline-track::after{
+  content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(90deg,transparent,transparent 6px,var(--s1) 6px,var(--s1) 12px);
+}
+/* Traveling pulse dots */
+.flow-dot{
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:8px;height:8px;border-radius:50%;
+  background:var(--accent);
+  box-shadow:0 0 12px var(--accent),0 0 4px var(--accent);
+  animation:flowTravel 4s linear infinite;
+}
+.flow-dot:nth-child(2){animation-delay:-1.33s}
+.flow-dot:nth-child(3){animation-delay:-2.66s}
+@keyframes flowTravel{
+  0%{left:-4px;opacity:0}
+  5%{opacity:1}
+  /* Checkpoint glow at card 1 (33%) */
+  30%{box-shadow:0 0 12px var(--accent),0 0 4px var(--accent)}
+  33%{box-shadow:0 0 20px var(--accent),0 0 8px var(--accent-light)}
+  36%{box-shadow:0 0 12px var(--accent),0 0 4px var(--accent)}
+  /* Checkpoint glow at card 2 (66%) */
+  63%{box-shadow:0 0 12px var(--accent),0 0 4px var(--accent)}
+  66%{box-shadow:0 0 20px var(--accent),0 0 8px var(--accent-light)}
+  69%{box-shadow:0 0 12px var(--accent),0 0 4px var(--accent)}
+  95%{opacity:1}
+  100%{left:calc(100% - 4px);opacity:0}
+}
+/* Checkpoint nodes at card boundaries */
+.flow-checkpoint{
+  position:absolute;top:50%;transform:translate(-50%,-50%);
+  width:10px;height:10px;border-radius:50%;
+  background:var(--s2);border:2px solid var(--accent-bdr);
+  z-index:1;
+}
+.flow-cp-1{left:33.333%}
+.flow-cp-2{left:66.666%}
+
+/* Mobile: vertical pipeline */
+@media(max-width:800px){
+  .flow-pipeline{display:none}
+}
+.tiktok-frame{
+  position:relative;
+  width:100%;max-width:220px;margin:0 auto;
+  aspect-ratio:9/16;
+  background:#000;
+  border-radius:20px;
+  overflow:hidden;
+  border:2px solid var(--s5);
+  box-shadow:0 20px 60px rgba(0,0,0,.4);
+}
+.tiktok-video{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;z-index:0;
+}
+.tiktok-placeholder{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  background:linear-gradient(160deg,#1a0a2e,#0d1117,#1a0a2e);
+  z-index:0;
+}
+/* Placeholder hidden by JS when video loads */
+.tiktok-overlay{
+  position:absolute;inset:0;z-index:1;
+  display:flex;pointer-events:none;
+  background:linear-gradient(0deg,rgba(0,0,0,.6) 0%,transparent 40%,transparent 80%,rgba(0,0,0,.2) 100%);
+}
+.tiktok-bottom{
+  position:absolute;bottom:12px;left:12px;right:48px;
+}
+.tiktok-user{font-size:.7rem;font-weight:700;color:#fff;margin-bottom:3px}
+.tiktok-caption{font-size:.6rem;color:rgba(255,255,255,.8);line-height:1.4}
+.tiktok-actions{
+  position:absolute;right:8px;bottom:12px;
+  display:flex;flex-direction:column;align-items:center;gap:14px;
+}
+.tiktok-action{display:flex;flex-direction:column;align-items:center;gap:2px}
+.tiktok-action span{font-size:.5rem;color:#fff;font-weight:600}
+
+/* Flow card: Phone compact */
+.flow-phone{
+  background:var(--s3);border:1px solid var(--border);
+  border-radius:16px;padding:.875rem;
+  max-width:220px;margin:0 auto;
+}
+.flow-phone-hdr{
+  display:flex;align-items:center;gap:.5rem;
+  padding-bottom:.5rem;border-bottom:1px solid var(--border);margin-bottom:.5rem;
+}
+.flow-phone-av{
+  width:22px;height:22px;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),var(--accent-light));
+  flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  font-size:.5rem;font-weight:800;color:var(--on-accent);
+}
+.flow-phone-name{font-size:.62rem;font-weight:700}
+.flow-msgs{display:flex;flex-direction:column;gap:.25rem}
+.flow-msg-out{
+  background:linear-gradient(135deg,var(--accent),#7C3AED);color:#fff;
+  border-radius:10px 10px 3px 10px;
+  padding:.4rem .6rem;font-size:.6rem;line-height:1.45;align-self:flex-end;
+  max-width:90%;font-weight:500;
+}
+.flow-msg-stat{
+  font-size:.5rem;color:var(--muted);text-align:center;margin-top:.25rem;
+}
+.flow-msg-result{
+  background:var(--emerald);color:var(--on-accent);border-radius:6px;
+  padding:.3rem .5rem;font-size:.55rem;font-weight:700;margin-top:.375rem;text-align:center;
+}
+
+/* ═══════════════════════════════════════════
+   ACT 2 — THE CORE PROMISE (Bento Grid)
+   Features 01, 02, 03
+   ═══════════════════════════════════════════ */
+.act2{padding:clamp(3.5rem,6vw,5.5rem) 0}
+.act2-header{text-align:center;margin-bottom:clamp(3rem,5vw,4.5rem)}
+.act2-header .h2{max-width:600px;margin:0 auto}
+.act2-header .body-txt{max-width:500px;margin:.875rem auto 0;text-align:center}
+
+.bento{
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  grid-template-rows:auto;
+  gap:1px;
+  background:var(--border);
+  border:1px solid var(--border);
+  border-radius:var(--radius-xl);
+  overflow:hidden;
+}
+.bento-card{
+  background:var(--s1);
+  padding:clamp(1.5rem,3vw,2.5rem);
+  transition:background .35s;
+  position:relative;
+  overflow:hidden;
+}
+.bento-card:hover{background:var(--s2)}
+.bento-card .section-rule{margin-bottom:1rem}
+
+/* Card 1: Stores — spans 7 cols */
+.bento-stores{grid-column:span 7}
+@media(max-width:860px){.bento-stores{grid-column:span 12}}
+
+/* Card 2: Analytics — spans 5 cols */
+.bento-analytics{grid-column:span 5}
+@media(max-width:860px){.bento-analytics{grid-column:span 12}}
+
+/* Card 3: Design — full width */
+.bento-design{grid-column:span 12}
+
+/* Store mockup */
+.store-rows{display:flex;flex-direction:column;gap:6px;margin-top:1.5rem}
+.store-row{
+  display:flex;align-items:center;gap:.75rem;
+  background:var(--s3);border:1px solid var(--border);
+  border-radius:var(--radius);padding:.75rem .875rem;
+  transition:border-color .25s,transform .25s;
+}
+.store-row:hover{border-color:var(--border-hi);transform:translateX(4px)}
+.st-av{
+  width:30px;height:30px;border-radius:7px;
+  flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-size:.62rem;font-weight:800;color:var(--on-accent);
+}
+.st-info{flex:1;min-width:0}
+.st-name{font-size:.78rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-url{font-size:.62rem;color:var(--muted);margin-top:1px}
+.st-rev{font-size:.78rem;font-weight:700;color:var(--emerald);flex-shrink:0}
+.badge{font-size:.55rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:2px 7px;border-radius:50px;flex-shrink:0}
+.badge-live{background:var(--emerald-soft);color:var(--emerald)}
+.badge-hold{background:rgba(232,115,90,.08);color:var(--coral)}
+
+/* Chart */
+.chart{display:flex;flex-direction:column;gap:.625rem;margin-top:1.5rem}
+.ch-row{display:flex;align-items:center;gap:.625rem}
+.ch-lbl{width:76px;flex-shrink:0;font-size:.7rem;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:5px}
+.ch-lbl svg{width:14px;height:14px;flex-shrink:0}
+.ch-bg{flex:1;height:26px;background:var(--s3);border-radius:5px;overflow:hidden}
+.ch-fill{
+  height:100%;border-radius:5px;
+  display:flex;align-items:center;padding:0 .5rem;
+  font-size:.6rem;font-weight:800;color:#fff;
+  width:0%;transition:width 1.8s cubic-bezier(.16,1,.3,1);
+}
+.ch-val{font-size:.65rem;font-weight:600;color:var(--muted);flex-shrink:0;width:80px;text-align:right}
+.cf-tt{background:linear-gradient(90deg,#57C9C9,#EE1D52)}
+.cf-ig{background:linear-gradient(90deg,#F58529,#DD2A7B)}
+.cf-yt{background:linear-gradient(90deg,#FF4343,#CC0000)}
+.cf-fb{background:linear-gradient(90deg,#4D87F4,#1460AF)}
+.cf-x{background:linear-gradient(90deg,#60C0E8,#1DA1F2)}
+
+/* Design studio - themes scroll */
+.bento-design-inner{display:flex;gap:clamp(2rem,4vw,4rem);align-items:center}
+.bento-design-text{flex-shrink:0;max-width:360px}
+.themes-scroll{
+  display:flex;gap:.875rem;flex:1;
+  overflow-x:auto;scroll-snap-type:x mandatory;
+  padding:.5rem 0;
+  -ms-overflow-style:none;scrollbar-width:none;
+}
+.themes-scroll::-webkit-scrollbar{display:none}
+.th-card{
+  flex-shrink:0;width:180px;scroll-snap-align:start;
+  border:1px solid var(--border);border-radius:var(--radius-lg);
+  overflow:hidden;cursor:pointer;
+  transition:border-color .3s,transform .35s;
+}
+.th-card:hover{border-color:var(--accent-bdr);transform:translateY(-6px)}
+.th-thumb{
+  height:110px;display:flex;align-items:center;justify-content:center;
+  position:relative;
+}
+.th-thumb svg{width:32px;height:32px;opacity:.7}
+.th-meta{padding:.875rem 1rem;border-top:1px solid var(--border);background:var(--s2)}
+.th-name{font-size:.78rem;font-weight:700;letter-spacing:-.02em}
+.th-cat{font-size:.58rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:2px}
+.tt1{background:linear-gradient(135deg,#0C0C18,#180C28)}
+.tt2{background:linear-gradient(135deg,#080F20,#0A2060)}
+.tt3{background:linear-gradient(135deg,#07140A,#0A2C12)}
+.tt4{background:linear-gradient(135deg,#140C05,#2A1505)}
+.tt5{background:linear-gradient(135deg,#140810,#2C0828)}
+.tt6{background:linear-gradient(135deg,#140606,#2C0808)}
+.tt7{background:linear-gradient(135deg,#060610,#0A0A2C)}
+@media(max-width:760px){
+  .bento-design-inner{flex-direction:column;align-items:flex-start}
+  .bento-design-text{max-width:100%}
+}
+
+/* ═══════════════════════════════════════════
+   ACT 3 — THE REACH (Editorial Spreads)
+   Features 04, 05, 06
+   ═══════════════════════════════════════════ */
+
+/* ── Editorial divider ── */
+.editorial-break{
+  padding:clamp(1.5rem,3vw,2.5rem) 0;
+  display:flex;align-items:center;justify-content:center;
+  gap:1.5rem;
+}
+.editorial-break::before,.editorial-break::after{
+  content:'';flex:1;height:1px;background:var(--border);
+}
+.editorial-break span{
+  font-family:'Cormorant Garamond',serif;
+  font-size:.85rem;font-style:italic;color:var(--muted);
+  letter-spacing:.04em;white-space:nowrap;
+}
+
+/* ── F04: Marketing ── */
+.act3-marketing{
+  padding:clamp(3.5rem,6vw,5.5rem) 0;
+  position:relative;overflow:hidden;
+}
+.act3-marketing::before{
+  content:'';position:absolute;right:-10%;top:10%;
+  width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(139,92,246,0.04),transparent 65%);
+  pointer-events:none;
+}
+.marketing-grid{
+  display:grid;grid-template-columns:1fr 300px;
+  gap:clamp(3rem,6vw,6rem);align-items:center;
+}
+@media(max-width:800px){
+  .marketing-grid{grid-template-columns:1fr;gap:2.5rem}
+}
+
+/* Phone mockup */
+.phone{
+  background:var(--s2);border:1px solid var(--border);
+  border-radius:28px;padding:1.25rem;width:272px;
+  display:flex;flex-direction:column;
+  box-shadow:0 40px 100px rgba(0,0,0,.5),0 0 0 1px rgba(244,241,235,.03);
+  margin:0 auto;
+}
+.phone-notch{width:52px;height:4px;background:var(--s5);border-radius:3px;margin:0 auto 1.25rem}
+.phone-hdr{
+  padding-bottom:.875rem;border-bottom:1px solid var(--border);
+  margin-bottom:.875rem;display:flex;align-items:center;gap:.625rem;
+}
+.phone-av{
+  width:28px;height:28px;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),var(--accent-light));
+  flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  font-size:.65rem;font-weight:800;color:var(--on-accent);
+}
+.phone-name{font-size:.75rem;font-weight:700}
+.phone-status{font-size:.55rem;color:var(--emerald)}
+.msgs{display:flex;flex-direction:column;gap:.375rem}
+.msg-t{font-size:.55rem;color:var(--muted);text-align:center;margin:.25rem 0}
+.msg-out{
+  background:linear-gradient(135deg,var(--accent),#7C3AED);color:var(--on-accent);
+  border-radius:14px 14px 3px 14px;
+  padding:.55rem .8rem;font-size:.72rem;line-height:1.5;align-self:flex-end;
+  max-width:85%;font-weight:500;
+}
+.msg-in{
+  background:var(--s3);border:1px solid var(--border);
+  border-radius:14px 14px 14px 3px;
+  padding:.55rem .8rem;font-size:.72rem;color:var(--muted);line-height:1.5;max-width:85%;
+}
+.msg-toast{
+  background:var(--emerald);color:var(--on-accent);border-radius:8px;
+  padding:.45rem .75rem;font-size:.65rem;font-weight:700;margin-top:.75rem;text-align:center;
+}
+
+/* ── F05: Affiliate ── */
+.act3-affiliate{
+  padding:clamp(3.5rem,6vw,5.5rem) 0;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+.affiliate-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:clamp(3rem,6vw,6rem);align-items:center;
+}
+@media(max-width:800px){.affiliate-grid{grid-template-columns:1fr;gap:2.5rem}}
+.affiliate-grid.rev .aff-visual{order:-1}
+@media(max-width:800px){.affiliate-grid.rev .aff-visual{order:0}}
+
+.aff-tree{display:flex;flex-direction:column;gap:0}
+.aff-row{
+  display:flex;align-items:center;gap:.75rem;
+  background:var(--s2);border:1px solid var(--border);
+  border-radius:var(--radius);padding:.75rem .875rem;
+  transition:border-color .25s,transform .25s;
+}
+.aff-row:hover{border-color:var(--border-hi);transform:translateX(4px)}
+.aff-av{
+  width:34px;height:34px;border-radius:50%;
+  flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  font-family:'Bricolage Grotesque',sans-serif;font-size:.65rem;font-weight:800;color:var(--on-accent);
+}
+.aff-name{font-size:.78rem;font-weight:600}
+.aff-meta{font-size:.62rem;color:var(--muted);margin-top:1px}
+.aff-earn{
+  margin-left:auto;font-size:.7rem;font-weight:700;
+  padding:3px 10px;border-radius:50px;white-space:nowrap;flex-shrink:0;
+  background:var(--accent-bg);color:var(--accent);border:1px solid var(--accent-bdr);
+}
+.aff-connector{width:2px;height:16px;background:var(--border-hi);margin:2px 0 2px 16px}
+
+/* ── F06: Payouts ── */
+.act3-payouts{
+  padding:clamp(3.5rem,6vw,5.5rem) 0;
+  text-align:center;position:relative;overflow:hidden;
+}
+.act3-payouts::before{
+  content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:500px;height:500px;
+  background:radial-gradient(circle,rgba(139,92,246,0.05),transparent 60%);
+  pointer-events:none;
+}
+.payout-label{
+  font-size:.6rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:.5rem;position:relative;
+}
+.payout-amount{
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-size:clamp(4rem,10vw,9rem);font-weight:800;
+  letter-spacing:-.07em;line-height:.9;
+  background:linear-gradient(135deg,var(--accent),var(--accent-light));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  position:relative;font-variation-settings:'opsz' 96;
+}
+.payout-sub{font-size:.85rem;color:var(--muted);margin-top:.75rem;position:relative}
+.payout-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  background:linear-gradient(135deg,var(--accent),#7C3AED);color:var(--on-accent);
+  padding:.8rem 1.8rem;border-radius:10px;
+  font-weight:700;font-size:.85rem;
+  margin-top:1.75rem;cursor:pointer;border:none;
+  position:relative;font-family:'Figtree',sans-serif;
+  transition:transform .25s,box-shadow .25s;
+}
+.payout-btn:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(139,92,246,0.2)}
+.payout-features{
+  margin-top:2.5rem;display:flex;justify-content:center;gap:2rem;flex-wrap:wrap;
+  position:relative;
+}
+.pay-feat{display:flex;align-items:center;gap:.5rem;font-size:.78rem;color:var(--muted)}
+.pay-feat svg{color:var(--accent)}
+
+/* Payment providers */
+.pay-providers{
+  margin-top:3rem;position:relative;
+  display:flex;flex-direction:column;align-items:center;gap:1rem;
+}
+.pay-providers-label{
+  font-size:.58rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);
+}
+.pay-logos{
+  display:flex;align-items:center;justify-content:center;gap:1.5rem;flex-wrap:wrap;
+}
+.pay-logo{
+  display:flex;align-items:center;justify-content:center;
+  padding:.5rem .875rem;
+  border:1px solid var(--border);border-radius:var(--radius);
+  background:#fff;
+  transition:border-color .25s,transform .25s;
+}
+.pay-logo:hover{border-color:var(--border-hi);transform:translateY(-2px)}
+.pay-logo-img{height:28px;width:auto;display:block}
+
+/* ═══════════════════════════════════════════
+   ACT 4 — THE PULSE (2x2 Grid)
+   Features 07, 08, 09, 10
+   ═══════════════════════════════════════════ */
+.act4{padding:clamp(3.5rem,6vw,5.5rem) 0}
+.act4-header{text-align:center;margin-bottom:clamp(3rem,5vw,4.5rem)}
+
+.pulse-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;background:var(--border);
+  border:1px solid var(--border);border-radius:var(--radius-xl);
+  overflow:hidden;
+}
+@media(max-width:860px){.pulse-grid{grid-template-columns:1fr}}
+.pulse-card{
+  background:var(--s1);
+  padding:clamp(1.75rem,3vw,2.5rem);
+  transition:background .35s;
+  position:relative;overflow:hidden;
+}
+.pulse-card:hover{background:var(--s2)}
+.pulse-card .section-rule{margin-bottom:.875rem}
+.pulse-title{font-size:clamp(1.1rem,2vw,1.35rem);font-weight:800;letter-spacing:-.03em;margin-bottom:.5rem;font-family:'Bricolage Grotesque',sans-serif}
+.pulse-desc{font-size:.8rem;color:var(--muted);line-height:1.65;margin-bottom:1.25rem}
+.pulse-visual{min-height:0}
+
+/* Flash Sale mini */
+.flash-mini{
+  background:var(--s3);border:1px solid rgba(232,115,90,.15);
+  border-radius:var(--radius);padding:1.25rem;text-align:center;
+}
+.flash-title{
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-size:1.1rem;font-weight:800;letter-spacing:-.03em;
+  color:var(--coral);margin-bottom:.25rem;
+  font-variation-settings:'opsz' 48;
+}
+.flash-sub{font-size:.72rem;color:var(--muted);margin-bottom:1rem}
+.countdown{display:flex;justify-content:center;align-items:center;gap:.625rem}
+.cd-u{text-align:center}
+.cd-n{
+  display:block;font-family:'Bricolage Grotesque',sans-serif;
+  font-size:clamp(1.5rem,3vw,2.25rem);font-weight:800;
+  letter-spacing:-.05em;color:var(--coral);line-height:1;
+  font-variation-settings:'opsz' 96;
+}
+.cd-l{font-size:.5rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-top:2px}
+.cd-sep{font-family:'Bricolage Grotesque',sans-serif;font-size:1.25rem;font-weight:700;color:rgba(232,115,90,.3)}
+
+/* Live feed mini */
+.live-badge{
+  display:inline-flex;align-items:center;gap:5px;
+  background:var(--emerald-soft);border:1px solid rgba(61,204,122,.15);
+  border-radius:50px;padding:2px 10px;
+  font-size:.58rem;font-weight:700;text-transform:uppercase;
+  letter-spacing:.08em;color:var(--emerald);margin-bottom:.875rem;
+}
+.live-dot{width:4px;height:4px;border-radius:50%;background:var(--emerald);animation:glow-green 1.5s ease infinite}
+@keyframes glow-green{0%,100%{box-shadow:0 0 4px var(--emerald)}50%{box-shadow:0 0 12px var(--emerald)}}
+.feed-list{position:relative;max-height:220px;overflow:hidden}
+.feed-fade{
+  position:absolute;bottom:0;left:0;right:0;height:30px;z-index:2;
+  background:linear-gradient(to top,var(--s1),transparent);pointer-events:none;
+}
+.pulse-card:hover .feed-fade{background:linear-gradient(to top,var(--s2),transparent)}
+.ord{
+  display:flex;align-items:center;gap:.625rem;
+  background:var(--s3);border:1px solid var(--border);
+  border-radius:var(--radius);padding:.625rem .75rem;margin-bottom:.5rem;
+  animation:slideIn .4s ease;
+}
+@keyframes slideIn{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}
+.ord-ico{flex-shrink:0;color:var(--accent)}
+.ord-ico svg{width:16px;height:16px}
+.ord-name{font-size:.72rem;font-weight:600}
+.ord-store{font-size:.58rem;color:var(--muted);margin-top:1px}
+.ord-r{margin-left:auto;text-align:right;flex-shrink:0}
+.ord-amt{font-size:.78rem;font-weight:800;color:var(--emerald)}
+.ord-t{font-size:.55rem;color:var(--muted);margin-top:1px}
+
+/* Shipping zones mini */
+.zone-list{display:flex;flex-direction:column;gap:.5rem}
+.zone{
+  display:flex;align-items:center;gap:.625rem;
+  background:var(--s3);border:1px solid var(--border);
+  border-radius:var(--radius);padding:.625rem .75rem;transition:border-color .25s;
+}
+.zone:hover{border-color:var(--border-hi)}
+.zone-ico{flex-shrink:0;color:var(--accent)}
+.zone-ico svg{width:14px;height:14px}
+.zone-name{font-size:.75rem;font-weight:600;flex:1}
+.zone-price{font-size:.75rem;font-weight:700;color:var(--accent)}
+.zone-time{font-size:.6rem;color:var(--muted)}
+
+/* Support mini */
+.support-list{display:flex;flex-direction:column;gap:.625rem}
+.sup-item{
+  display:flex;align-items:flex-start;gap:.75rem;
+  padding:.625rem 0;
+  border-bottom:1px solid var(--border);
+  transition:padding-left .25s;
+}
+.sup-item:last-child{border-bottom:none}
+.sup-item:hover{padding-left:.5rem}
+.sup-item svg{flex-shrink:0;margin-top:2px;color:var(--accent)}
+.sup-name{font-size:.78rem;font-weight:700;margin-bottom:.15rem}
+.sup-desc{font-size:.7rem;color:var(--muted);line-height:1.55}
+
+/* ═══════════════════════════════════════════
+   ACT 5 — THE CLOSE
+   Pricing, Testimonials, CTA
+   ═══════════════════════════════════════════ */
+
+/* ── Pricing ── */
+.pricing-sec{
+  padding:clamp(3.5rem,6vw,5.5rem) 0;
+  border-top:1px solid var(--border);
+}
+.pricing-header{text-align:center;margin-bottom:clamp(3rem,5vw,4.5rem)}
+.pricing-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;background:var(--border);
+  border:1px solid var(--border);border-radius:var(--radius-xl);
+  overflow:hidden;
+}
+@media(max-width:800px){.pricing-grid{grid-template-columns:1fr}}
+.pc{background:var(--s1);padding:clamp(2rem,3.5vw,2.75rem);position:relative;transition:background .35s}
+.pc:hover{background:var(--s2)}
+.pc.feat{background:var(--s2)}
+.pc.feat:hover{background:var(--s3)}
+.pc.feat::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--accent),var(--accent-light));
+}
+.pc-tag{
+  font-size:.6rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:1.25rem;display:flex;align-items:center;gap:.5rem;
+}
+.pc-tag.hot{color:var(--accent)}
+.pc-tag.hot::after{
+  content:'Popular';
+  background:linear-gradient(135deg,var(--accent),var(--accent-light));
+  color:var(--on-accent);font-size:.55rem;padding:1px 8px;border-radius:50px;letter-spacing:.04em;
+}
+.pc-name{
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-size:1.3rem;font-weight:800;letter-spacing:-.03em;margin-bottom:.4rem;
+  font-variation-settings:'opsz' 32;
+}
+.pc-price{
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-size:clamp(2.5rem,4vw,3.25rem);font-weight:800;
+  letter-spacing:-.06em;line-height:1;margin:1.25rem 0;
+  font-variation-settings:'opsz' 96;
+}
+.pc-price sup{font-size:.4em;vertical-align:super;font-weight:600;letter-spacing:0}
+.pc-price sub{font-size:.28em;color:var(--muted);font-weight:500;vertical-align:baseline;letter-spacing:0}
+.pc-desc{font-size:.78rem;color:var(--muted);line-height:1.65;margin-bottom:1.5rem}
+.pc-feats{display:flex;flex-direction:column;gap:.4rem;margin-bottom:1.75rem}
+.pc-feat{display:flex;align-items:center;gap:.5rem;font-size:.75rem;color:var(--muted)}
+.pc-feat svg{flex-shrink:0;color:var(--accent)}
+.pc-cta{
+  width:100%;padding:.8rem;border-radius:10px;
+  font-weight:700;font-size:.85rem;cursor:pointer;
+  font-family:'Figtree',sans-serif;transition:.25s;
+}
+.pc-cta.ghost{background:transparent;color:var(--text);border:1px solid var(--border-hi)}
+.pc-cta.ghost:hover{border-color:rgba(244,241,235,.2);background:var(--faint)}
+.pc-cta.solid{
+  background:linear-gradient(135deg,var(--accent),#7C3AED);
+  color:var(--on-accent);border:none;
+}
+.pc-cta.solid:hover{box-shadow:0 8px 32px rgba(139,92,246,0.2);transform:translateY(-1px)}
+
+/* ── Testimonials ── */
+.testi-sec{
+  padding:clamp(3.5rem,6vw,5.5rem) 0;
+  border-top:1px solid var(--border);
+  text-align:center;
+  overflow:hidden;
+}
+.testi-header{margin-bottom:clamp(3rem,5vw,4.5rem)}
+.testi-carousel{position:relative;max-width:640px;margin:0 auto;min-height:220px}
+.testi-slide{
+  opacity:0;position:absolute;inset:0;
+  display:flex;flex-direction:column;align-items:center;
+  transition:opacity .6s ease,transform .6s ease;
+  transform:translateY(10px);
+}
+.testi-slide.active{opacity:1;position:relative;transform:none}
+.testi-quote{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.3rem,2.5vw,1.75rem);
+  font-style:italic;color:var(--text);
+  line-height:1.55;margin-bottom:2rem;
+  font-weight:400;
+}
+.testi-author{display:flex;align-items:center;gap:.875rem;justify-content:center}
+.testi-av{
+  width:40px;height:40px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Bricolage Grotesque',sans-serif;font-size:.72rem;font-weight:800;
+}
+.testi-name{font-size:.82rem;font-weight:700;text-align:left}
+.testi-handle{font-size:.65rem;color:var(--muted);margin-top:1px;text-align:left}
+.testi-result{
+  margin-top:1rem;font-size:.72rem;font-weight:700;color:var(--emerald);
+  display:flex;align-items:center;justify-content:center;gap:.375rem;
+}
+.testi-dots{display:flex;gap:.5rem;justify-content:center;margin-top:2rem}
+.testi-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--s5);border:1px solid var(--border-hi);
+  cursor:pointer;transition:.25s;
+}
+.testi-dot.active{background:var(--accent);border-color:var(--accent);transform:scale(1.3)}
+
+/* ── Final CTA ── */
+.cta-sec{
+  padding:clamp(5rem,9vw,7rem) 0;
+  text-align:center;
+  border-top:1px solid var(--border);
+  position:relative;overflow:hidden;
+}
+.cta-glow{
+  position:absolute;width:600px;height:600px;
+  background:radial-gradient(circle,rgba(139,92,246,0.06),transparent 65%);
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  pointer-events:none;
+}
+.cta-inner{position:relative}
+.cta-eye{
+  font-size:.6rem;font-weight:700;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:1.75rem;
+}
+.cta-h{
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-size:clamp(2.75rem,7vw,6.5rem);font-weight:800;
+  letter-spacing:-.05em;line-height:.92;margin-bottom:1.5rem;
+  font-variation-settings:'opsz' 96;
+}
+.cta-h em{
+  font-style:normal;
+  background:linear-gradient(135deg,var(--accent),var(--accent-light));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.cta-sub{
+  font-size:.95rem;color:var(--muted);max-width:420px;
+  margin:0 auto 2.75rem;line-height:1.75;
+}
+.cta-btns{display:flex;align-items:center;justify-content:center;gap:.875rem;flex-wrap:wrap}
+.cta-note{
+  margin-top:2rem;font-size:.72rem;color:var(--muted);
+  display:flex;align-items:center;justify-content:center;gap:1.5rem;flex-wrap:wrap;
+}
+.cta-note span{display:flex;align-items:center;gap:.375rem}
+.cta-note span svg{color:var(--accent)}
+
+/* ═══════════════════════════════════════════
+   FOOTER
+   ═══════════════════════════════════════════ */
+footer{padding:4rem 0 2.5rem;border-top:1px solid var(--border)}
+.footer-top{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:3rem;margin-bottom:3rem;
+}
+@media(max-width:840px){.footer-top{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.footer-top{grid-template-columns:1fr}}
+.footer-logo{display:flex;align-items:center;gap:10px;margin-bottom:1rem;text-decoration:none;color:var(--text)}
+.footer-logo img{height:26px;width:auto;display:block}
+.footer-logo-ico{
+  width:24px;height:24px;
+  background:linear-gradient(135deg,var(--accent),var(--accent-light));
+  border-radius:6px;display:flex;align-items:center;justify-content:center;
+}
+.footer-logo-ico svg{width:13px;height:13px}
+.footer-brand-txt{font-family:'Bricolage Grotesque',sans-serif;font-size:.9rem;font-weight:700;letter-spacing:-.03em}
+.footer-desc{font-size:.78rem;color:var(--muted);line-height:1.65;max-width:240px}
+.footer-credit{margin-top:1.25rem;font-size:.62rem;color:rgba(244,241,235,.15)}
+.footer-col h4{font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--text);margin-bottom:1.25rem}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+.footer-col ul li a{font-size:.78rem;color:var(--muted);text-decoration:none;transition:color .25s}
+.footer-col ul li a:hover{color:var(--text)}
+.footer-btm{
+  border-top:1px solid var(--border);padding-top:2rem;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;
+}
+.footer-copy{font-size:.7rem;color:var(--muted)}
+.footer-socials{display:flex;gap:.375rem}
+.fsoc{
+  width:28px;height:28px;border-radius:7px;border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--muted);text-decoration:none;transition:.25s;
+}
+.fsoc:hover{border-color:var(--accent-bdr);color:var(--accent)}
+.fsoc svg{width:13px;height:13px}
+
+/* ═══════════════════════════════════════════
+   REVEAL SYSTEM
+   ═══════════════════════════════════════════ */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal-scale{opacity:0;transform:scale(.96);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+.reveal-scale.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+@keyframes blink{0%,100%{opacity:.2}50%{opacity:1}}
+
+/* ═══════════════════════════════════════════
+   MOBILE OPTIMIZATIONS
+   ═══════════════════════════════════════════ */
+
+/* Vertical flow connectors on mobile (replace hidden horizontal ones) */
+@media(max-width:800px){
+  .flow-trio{gap:0}
+  .flow-card:not(:last-child){
+    border-bottom:none;
+  }
+  .flow-card:not(:last-child)::after{
+    content:'';display:block;
+    width:2px;height:24px;
+    background:linear-gradient(to bottom,var(--accent-bdr),var(--accent));
+    margin:0 auto;
+    border-radius:2px;
+  }
+}
+
+/* Mobile touch targets + font floors */
+@media(max-width:600px){
+  /* Wider TikTok frame */
+  .tiktok-frame{max-width:min(280px,85vw)}
+
+  /* Touch targets 44px minimum */
+  .testi-dot{width:10px;height:10px;padding:17px;margin:-17px;position:relative}
+  .fsoc{width:44px;height:44px}
+  .nav-cta{min-height:44px;display:inline-flex;align-items:center}
+  .ord{min-height:44px}
+  .th-card{min-height:44px}
+
+  /* Font size floors */
+  .flow-sms-body{font-size:.65rem}
+  .flow-sms-meta{font-size:.58rem}
+  .badge{font-size:.62rem}
+  .cd-l{font-size:.6rem}
+  .tiktok-action span{font-size:.55rem}
+
+  /* Themes scroll edge padding */
+  .themes-scroll{scroll-padding-inline:1rem}
+
+  /* Better spacing on small screens */
+  .flow-header .h2{font-size:clamp(1.6rem,6vw,2.5rem)}
+  .act2-header .h2,.act4-header .h2,.pricing-header .h2,.testi-header .h2{font-size:clamp(1.5rem,5.5vw,2.5rem)}
+}
+</style>
+</head>
+<body>
+
+<div id="bar"></div>
+
+<!-- ════════════════════════════════════════
+     NAV
+     ════════════════════════════════════════ -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <img src="LOGO4.png" alt="Tocktify" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+      <span class="logo-fallback" style="display:none">
+        <svg viewBox="0 0 17 17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 6.5h11l-1.4 7H4.4L3 6.5z"/><path d="M5.5 6.5V5a3 3 0 016 0v1.5"/>
+        </svg>
+      </span>
+      <span class="brand-text">Tocktify</span>
+    </a>
+    <div class="nav-links">
+      <a href="#stores">Stores</a>
+      <a href="#analytics">Analytics</a>
+      <a href="#design">Design</a>
+      <a href="#marketing">Marketing</a>
+      <a href="#pricing">Pricing</a>
+    </div>
+    <a href="#pricing" class="nav-cta">Start Free</a>
+  </div>
+</nav>
+
+<!-- ════════════════════════════════════════
+     ACT 1 — THE OPENING
+     ════════════════════════════════════════ -->
+<section class="hero hero-vivid" id="home">
+  <video autoplay muted loop playsinline preload="auto">
+    <source src="hero2.mp4" type="video/mp4" />
+  </video>
+  <div class="hero-ov-bottom"></div>
+</section>
+
+<!-- Hero Bar (headline + CTA bridge) -->
+<div class="hero-bar">
+  <div class="wrap hero-bar-inner">
+    <h1 class="hero-bar-h1">Your audience. <em>Your empire.</em></h1>
+    <div class="hero-bar-ctas">
+      <a href="#pricing" class="btn-a">
+        Launch Your Store
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#stores" class="btn-b">See How It Works</a>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     THE FLOW — Post → Sell → Get Paid (directly after hero)
+     ════════════════════════════════════════ -->
+<section class="flow-section">
+  <div class="wrap">
+    <div class="flow-header reveal">
+      <div class="section-rule" style="justify-content:center"><span class="section-tag">The Flow</span></div>
+      <h2 class="h2">Post. Sell. <em>Get paid.</em></h2>
+      <p class="body-txt" style="margin:.875rem auto 0;text-align:center;max-width:460px">From a TikTok video to money in your account — watch the entire journey happen in real time.</p>
+    </div>
+
+    <div class="flow-trio reveal-scale">
+      <!-- Step 1: Promote (TikTok-style video) -->
+      <div class="flow-card flow-card-video">
+        <div class="flow-step">Step 1 &mdash; Promote</div>
+        <div class="flow-title">Post a video.<br>Watch it sell.</div>
+        <div class="tiktok-frame">
+          <!-- Drop a vertical 9:16 video here as promo-video.mp4 -->
+          <video class="tiktok-video" autoplay muted loop playsinline preload="auto">
+            <source src="promo-video.mp4" type="video/mp4" />
+          </video>
+          <div class="tiktok-placeholder">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9a6.33 6.33 0 00-.79-.05A6.34 6.34 0 003.15 15.3a6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.34-6.34V9.05a8.18 8.18 0 004.8 1.54V7.14a4.85 4.85 0 01-1.04-.45z"/></svg>
+            <div style="font-size:.65rem;color:rgba(255,255,255,.4);margin-top:.5rem">Add promo-video.mp4</div>
+          </div>
+          <!-- TikTok-style overlay UI -->
+          <div class="tiktok-overlay">
+            <div class="tiktok-bottom">
+              <div class="tiktok-user">@ubaxbeauty</div>
+              <div class="tiktok-caption">New collection just dropped! Link in bio</div>
+            </div>
+            <div class="tiktok-actions">
+              <div class="tiktok-action">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                <span>24.3K</span>
+              </div>
+              <div class="tiktok-action">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                <span>892</span>
+              </div>
+              <div class="tiktok-action">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8M16 6l-4-4-4 4M12 2v13"/></svg>
+                <span>Share</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2: Sell -->
+      <div class="flow-card" id="livepulse-b">
+        <div class="flow-step">Step 2 &mdash; Sell</div>
+        <div class="flow-title">Orders roll in.<br>Live.</div>
+        <div class="flow-desc">Every sale across every store — streaming as it happens.</div>
+        <div class="live-badge"><div class="live-dot"></div>Live Now</div>
+        <div class="feed-list">
+          <div id="feed-b">
+            <div class="ord"><div class="ord-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 01-8 0"/></svg></div><div><div class="ord-name">Aisha D. — Ubax Beauty</div><div class="ord-store">ubaxbeauty.store &middot; Paid</div></div><div class="ord-r"><div class="ord-amt">$84.00</div><div class="ord-t">via EVC Plus</div></div></div>
+            <div class="ord"><div class="ord-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><div><div class="ord-name">Farah J. — Xarir Phones</div><div class="ord-store">xarirphones.com &middot; Paid</div></div><div class="ord-r"><div class="ord-amt">$142.50</div><div class="ord-t">via eDahab</div></div></div>
+            <div class="ord"><div class="ord-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12v7a2 2 0 01-2 2H6a2 2 0 01-2-2v-7"/><path d="M12 17V3M5 10l7 7 7-7"/></svg></div><div><div class="ord-name">Sagal R. — Macaan Bites</div><div class="ord-store">macaanbites.com &middot; Paid</div></div><div class="ord-r"><div class="ord-amt">$56.00</div><div class="ord-t">via Zaad</div></div></div>
+          </div>
+          <div class="feed-fade"></div>
+        </div>
+      </div>
+
+      <!-- Step 3: Get Paid -->
+      <div class="flow-card">
+        <div class="flow-step">Step 3 &mdash; Get Paid</div>
+        <div class="flow-title">Money hits<br>your account.</div>
+        <div class="flow-desc">PayPoint deposits land directly in your bank. Real money, real time.</div>
+        <div class="flow-sms-list" id="sms-feed">
+          <div class="flow-sms">
+            <div class="flow-sms-amount">950.00 USD</div>
+            <div class="flow-sms-body">AYAA LAGU WAREEJIYAY KONTADAADA. KANA TIMID Paypoint #EX:1#Biil #REF:30752190928</div>
+            <div class="flow-sms-meta">Xarunta: HQBRANCH &middot; Tix: 499875111 &middot; 04-01-2026</div>
+          </div>
+          <div class="flow-sms">
+            <div class="flow-sms-amount">2,840.00 USD</div>
+            <div class="flow-sms-body">AYAA LAGU WAREEJIYAY KONTADAADA. KANA TIMID Paypoint #EX:1#Biil #REF:30752204817</div>
+            <div class="flow-sms-meta">Xarunta: HQBRANCH &middot; Tix: 499881344 &middot; 04-02-2026</div>
+          </div>
+          <div class="flow-sms">
+            <div class="flow-sms-amount">1,245.00 USD</div>
+            <div class="flow-sms-body">AYAA LAGU WAREEJIYAY KONTADAADA. KANA TIMID Paypoint #EX:1#Biil #REF:30752219650</div>
+            <div class="flow-sms-meta">Xarunta: HQBRANCH &middot; Tix: 499887203 &middot; 04-03-2026</div>
+          </div>
+          <div class="flow-sms">
+            <div class="flow-sms-amount">3,120.00 USD</div>
+            <div class="flow-sms-body">AYAA LAGU WAREEJIYAY KONTADAADA. KANA TIMID Paypoint #EX:1#Biil #REF:30752231489</div>
+            <div class="flow-sms-meta">Xarunta: HQBRANCH &middot; Tix: 499893017 &middot; 04-04-2026</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Flow pipeline — animated pulse dots -->
+      <div class="flow-pipeline">
+        <div class="flow-pipeline-track"></div>
+        <div class="flow-dot"></div>
+        <div class="flow-dot"></div>
+        <div class="flow-dot"></div>
+        <div class="flow-checkpoint flow-cp-1"></div>
+        <div class="flow-checkpoint flow-cp-2"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats Strip (moved below flow) -->
+<div class="stats-strip">
+  <div class="stats-inner">
+    <div class="stat reveal"><div class="stat-num"><span class="hi" data-count="1333">0</span></div><div class="stat-label">Customers Tracked</div><div class="stat-desc">Per influencer account</div></div>
+    <div class="stat reveal d1"><div class="stat-num" data-count="2092">0</div><div class="stat-label">Audit Events Logged</div><div class="stat-desc">Full accountability trail</div></div>
+    <div class="stat reveal d2"><div class="stat-num">7</div><div class="stat-label">Premium Themes</div><div class="stat-desc">Fashion, Creator, Food & more</div></div>
+    <div class="stat reveal d3"><div class="stat-num"><span class="hi">98</span><span style="font-size:.45em;letter-spacing:0">%</span></div><div class="stat-label">Uptime SLA</div><div class="stat-desc">Production grade infra</div></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     ACT 2 — THE CORE PROMISE (Bento Grid)
+     ════════════════════════════════════════ -->
+<section class="act2" id="stores">
+  <div class="wrap">
+    <div class="act2-header reveal">
+      <div class="section-rule" style="justify-content:center"><span class="section-tag">The Platform</span></div>
+      <h2 class="h2">Everything you need to<br><em>sell everywhere.</em></h2>
+      <p class="body-txt">Multi-store management. Social analytics. A design studio that lets anyone build stores that convert. No code. No compromise.</p>
+    </div>
+
+    <div class="bento reveal-scale">
+      <!-- F01: Multi-Store -->
+      <div class="bento-card bento-stores" id="stores-card">
+        <div class="section-rule"><span class="section-tag">Feature 01</span></div>
+        <h3 style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(1.2rem,2.5vw,1.6rem);font-weight:800;letter-spacing:-.03em;line-height:1.15;margin-bottom:.5rem">Run an entire <em style="font-style:normal;background:linear-gradient(135deg,var(--accent),var(--accent-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">empire of stores.</em></h3>
+        <p style="font-size:.82rem;color:var(--muted);line-height:1.65;max-width:380px">One account. Unlimited branded storefronts. Each with its own custom domain, products, and revenue stream.</p>
+        <div class="store-rows">
+          <div class="store-row">
+            <div class="st-av" style="background:linear-gradient(135deg,var(--accent),var(--accent-light))">QF</div>
+            <div class="st-info"><div class="st-name">Qarni Fits</div><div class="st-url">qarnifits.com</div></div>
+            <div class="st-rev">$12,840</div>
+            <div class="badge badge-live">Active</div>
+          </div>
+          <div class="store-row">
+            <div class="st-av" style="background:linear-gradient(135deg,#f59e0b,#ef4444)">MB</div>
+            <div class="st-info"><div class="st-name">Macaan Bites</div><div class="st-url">macaanbites.com</div></div>
+            <div class="st-rev">$8,220</div>
+            <div class="badge badge-live">Active</div>
+          </div>
+          <div class="store-row">
+            <div class="st-av" style="background:linear-gradient(135deg,#14b8a6,#06b6d4)">UB</div>
+            <div class="st-info"><div class="st-name">Ubax Beauty</div><div class="st-url">ubaxbeauty.store</div></div>
+            <div class="st-rev">$4,991</div>
+            <div class="badge badge-hold">Pending</div>
+          </div>
+          <div class="store-row" style="border-style:dashed;justify-content:center;opacity:.35;cursor:pointer">
+            <span style="font-size:.75rem;font-weight:600">+ Deploy New Storefront</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- F02: Analytics -->
+      <div class="bento-card bento-analytics" id="analytics">
+        <div class="section-rule"><span class="section-tag">Feature 02</span></div>
+        <h3 style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(1.1rem,2vw,1.4rem);font-weight:800;letter-spacing:-.03em;line-height:1.15;margin-bottom:.5rem">Know which platform <em style="font-style:normal;background:linear-gradient(135deg,var(--accent),var(--accent-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">makes you money.</em></h3>
+        <div class="chart" id="social-chart">
+          <div class="ch-row">
+            <div class="ch-lbl"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9a6.33 6.33 0 00-.79-.05A6.34 6.34 0 003.15 15.3a6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.34-6.34V9.05a8.18 8.18 0 004.8 1.54V7.14a4.85 4.85 0 01-1.04-.45z" fill="currentColor"/></svg> TikTok</div>
+            <div class="ch-bg"><div class="ch-fill cf-tt" data-width="82"></div></div>
+            <div class="ch-val">8,240 clicks</div>
+          </div>
+          <div class="ch-row">
+            <div class="ch-lbl"><svg width="14" height="14" viewBox="0 0 24 24"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stop-color="#F58529"/><stop offset="50%" stop-color="#DD2A7B"/><stop offset="100%" stop-color="#8134AF"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="none" stroke="url(#ig)" stroke-width="2"/><circle cx="12" cy="12" r="5" fill="none" stroke="url(#ig)" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.5" fill="url(#ig)"/></svg> IG</div>
+            <div class="ch-bg"><div class="ch-fill cf-ig" data-width="65"></div></div>
+            <div class="ch-val">6,540 clicks</div>
+          </div>
+          <div class="ch-row">
+            <div class="ch-lbl"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M21.543 6.498C22 8.28 22 12 22 12s0 3.72-.457 5.502c-.254.985-.997 1.76-1.938 2.022C17.896 20 12 20 12 20s-5.893 0-7.605-.476c-.945-.266-1.687-1.04-1.938-2.022C2 15.72 2 12 2 12s0-3.72.457-5.502c.254-.985.997-1.76 1.938-2.022C6.107 4 12 4 12 4s5.896 0 7.605.476c.945.266 1.687 1.04 1.938 2.022zM10 15.5l6-3.5-6-3.5v7z" fill="#FF0000"/></svg> YT</div>
+            <div class="ch-bg"><div class="ch-fill cf-yt" data-width="48"></div></div>
+            <div class="ch-val">4,810 clicks</div>
+          </div>
+          <div class="ch-row">
+            <div class="ch-lbl"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M23 12c0-6.075-4.925-11-11-11S1 5.925 1 12c0 5.56 3.656 9.12 8.438 10.625V14.781h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.781h-2.33v7.844C19.344 21.12 23 17.56 23 12z" fill="#1877F2"/></svg> FB</div>
+            <div class="ch-bg"><div class="ch-fill cf-fb" data-width="30"></div></div>
+            <div class="ch-val">3,010 clicks</div>
+          </div>
+          <div class="ch-row">
+            <div class="ch-lbl"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="currentColor"/></svg> X</div>
+            <div class="ch-bg"><div class="ch-fill cf-x" data-width="18"></div></div>
+            <div class="ch-val">1,820 clicks</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- F03: Design Studio -->
+      <div class="bento-card bento-design" id="design">
+        <div class="bento-design-inner">
+          <div class="bento-design-text">
+            <div class="section-rule"><span class="section-tag">Feature 03</span></div>
+            <h3 style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(1.2rem,2.5vw,1.6rem);font-weight:800;letter-spacing:-.03em;line-height:1.15;margin-bottom:.5rem">Build stores that <em style="font-style:normal;background:linear-gradient(135deg,var(--accent),var(--accent-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">stop the scroll.</em></h3>
+            <p style="font-size:.82rem;color:var(--muted);line-height:1.65">7 premium themes. Drag-and-drop builder. Google Fonts. Unsplash integration. Zero code.</p>
+          </div>
+          <div class="themes-scroll">
+            <div class="th-card"><div class="th-thumb tt1"><svg viewBox="0 0 32 32" fill="none" stroke="#F4F1EB" stroke-width="1.2" opacity=".5"><path d="M10 28c0-6 4-10 6-14s2-8 0-10-6 0-6 4 2 2 4 0 2-4 0-6"/></svg></div><div class="th-meta"><div class="th-name">Xarir Phones</div><div class="th-cat">Fashion & Apparel</div></div></div>
+            <div class="th-card"><div class="th-thumb tt2"><svg viewBox="0 0 32 32" fill="none" stroke="#F4F1EB" stroke-width="1.2" opacity=".5"><circle cx="16" cy="16" r="8"/><path d="M16 8v-4M16 28v-4M24 16h4M4 16h4"/></svg></div><div class="th-meta"><div class="th-name">Creator Studio</div><div class="th-cat">Digital Creators</div></div></div>
+            <div class="th-card"><div class="th-thumb tt3"><svg viewBox="0 0 32 32" fill="none" stroke="#F4F1EB" stroke-width="1.2" opacity=".5"><path d="M16 6c-4 4-8 8-8 14h16c0-6-4-10-8-14z"/><path d="M12 24v2h8v-2"/></svg></div><div class="th-meta"><div class="th-name">Dhalaal Jewelry</div><div class="th-cat">Organic & Food</div></div></div>
+            <div class="th-card"><div class="th-thumb tt4"><svg viewBox="0 0 32 32" fill="none" stroke="#F4F1EB" stroke-width="1.2" opacity=".5"><rect x="8" y="10" width="16" height="12" rx="2"/><path d="M12 10V8a4 4 0 018 0v2"/></svg></div><div class="th-meta"><div class="th-name">Tech Zone</div><div class="th-cat">Electronics</div></div></div>
+            <div class="th-card"><div class="th-thumb tt5"><svg viewBox="0 0 32 32" fill="none" stroke="#F4F1EB" stroke-width="1.2" opacity=".5"><path d="M16 6l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg></div><div class="th-meta"><div class="th-name">Jewelry Elegant</div><div class="th-cat">Luxury & Jewelry</div></div></div>
+            <div class="th-card"><div class="th-thumb tt6"><svg viewBox="0 0 32 32" fill="none" stroke="#F4F1EB" stroke-width="1.2" opacity=".5"><circle cx="16" cy="14" r="6"/><path d="M8 26c0-4 4-8 8-8s8 4 8 8"/></svg></div><div class="th-meta"><div class="th-name">Glow Beauty</div><div class="th-cat">Skincare & Beauty</div></div></div>
+            <div class="th-card"><div class="th-thumb tt7"><svg viewBox="0 0 32 32" fill="none" stroke="#F4F1EB" stroke-width="1.2" opacity=".5"><path d="M10 24h12M8 20h16c0-6-4-10-8-10S8 14 8 20z"/></svg></div><div class="th-meta"><div class="th-name">Luxurious Bakery</div><div class="th-cat">Food & Premium</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     ACT 3 — THE REACH (Editorial Spreads)
+     ════════════════════════════════════════ -->
+
+<!-- F05: Affiliate -->
+<!-- (Marketing & Payouts moved to Flow Trio above) -->
+<section class="act3-affiliate" id="marketing">
+  <div class="wrap">
+    <div class="affiliate-grid rev">
+      <div class="aff-visual reveal">
+        <div style="font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin-bottom:.75rem">Your Affiliate Network</div>
+        <div class="aff-tree">
+          <div class="aff-row" style="border-color:var(--accent-bdr)">
+            <div class="aff-av" style="background:linear-gradient(135deg,var(--accent),var(--accent-light))">YOU</div>
+            <div><div class="aff-name">@NuurahShops</div><div class="aff-meta">Store Owner &middot; 3 active stores</div></div>
+            <div class="aff-earn">Main Account</div>
+          </div>
+          <div class="aff-connector"></div>
+          <div class="aff-row" style="margin-left:1.25rem">
+            <div class="aff-av" style="background:linear-gradient(135deg,#14b8a6,#06b6d4)">HS</div>
+            <div><div class="aff-name">@HalimaStyles</div><div class="aff-meta">412 clicks &middot; 28 sales</div></div>
+            <div class="aff-earn">$1,240 earned</div>
+          </div>
+          <div class="aff-connector" style="margin-left:1.25rem"></div>
+          <div class="aff-row" style="margin-left:1.25rem">
+            <div class="aff-av" style="background:linear-gradient(135deg,#f59e0b,#ef4444)">YC</div>
+            <div><div class="aff-name">@YasminCooks</div><div class="aff-meta">893 clicks &middot; 61 sales</div></div>
+            <div class="aff-earn">$3,100 earned</div>
+          </div>
+          <div class="aff-connector" style="margin-left:1.25rem"></div>
+          <div class="aff-row" style="margin-left:1.25rem">
+            <div class="aff-av" style="background:linear-gradient(135deg,#8b5cf6,#6d28d9)">LT</div>
+            <div><div class="aff-name">@LeylaTech</div><div class="aff-meta">234 clicks &middot; 16 sales</div></div>
+            <div class="aff-earn">$890 earned</div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal d1">
+        <div class="section-rule"><span class="section-tag">Feature 05</span></div>
+        <h2 class="h2">Turn your audience<br><em>into your sales team.</em></h2>
+        <p class="body-txt">Give each affiliate a unique referral code. They promote. You track every click, every sale, every dollar — automatically.</p>
+        <ul class="check-list">
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Each affiliate gets a unique trackable link — share it anywhere.</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Track unique visits, clicks, and attributed sales per affiliate.</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Know who performs. Reward the ones who drive revenue.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Payment Providers Strip -->
+<div class="pay-providers reveal" style="padding:clamp(2rem,3vw,3rem) 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="wrap" style="display:flex;flex-direction:column;align-items:center;gap:1rem">
+    <div class="pay-providers-label">Supported Payment Methods</div>
+    <div class="pay-logos">
+      <div class="pay-logo"><img src="evcplus.png" alt="EVC Plus" class="pay-logo-img"></div>
+      <div class="pay-logo"><img src="edahab.png" alt="eDahab" class="pay-logo-img"></div>
+      <div class="pay-logo"><img src="zaad.png" alt="Zaad" class="pay-logo-img"></div>
+      <div class="pay-logo"><img src="sahal.png" alt="Sahal" class="pay-logo-img"></div>
+      <div class="pay-logo"><img src="jeeb.png" alt="Jeeb" class="pay-logo-img"></div>
+      <div class="pay-logo"><img src="Premier wallet.png" alt="Premier Wallet" class="pay-logo-img"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     ACT 4 — THE PULSE (2x2 Grid)
+     ════════════════════════════════════════ -->
+<section class="act4">
+  <div class="wrap">
+    <div class="act4-header reveal">
+      <div class="section-rule" style="justify-content:center"><span class="section-tag">Power Tools</span></div>
+      <h2 class="h2">The tools that set<br><em>empires apart.</em></h2>
+    </div>
+
+    <div class="pulse-grid reveal-scale">
+      <!-- F07: Flash Sales -->
+      <div class="pulse-card">
+        <div class="section-rule"><span class="section-tag">Feature 07</span></div>
+        <div class="pulse-title">Create urgency. <span style="background:linear-gradient(135deg,var(--coral),#FF9B7A);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Drive the spike.</span></div>
+        <div class="pulse-desc">Schedule flash sales with countdown timers. Create coupon codes with custom limits, expiry dates, and discount caps.</div>
+        <div class="flash-mini">
+          <div class="flash-title">FLASH SALE — ENDING SOON</div>
+          <div class="flash-sub">30% off &middot; Code: FLASH30</div>
+          <div class="countdown">
+            <div class="cd-u"><span class="cd-n" id="cd-h">03</span><span class="cd-l">Hours</span></div>
+            <span class="cd-sep">:</span>
+            <div class="cd-u"><span class="cd-n" id="cd-m">47</span><span class="cd-l">Minutes</span></div>
+            <span class="cd-sep">:</span>
+            <div class="cd-u"><span class="cd-n" id="cd-s">22</span><span class="cd-l">Seconds</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- F09: Shipping -->
+      <div class="pulse-card" id="shipping">
+        <div class="section-rule"><span class="section-tag">Feature 09</span></div>
+        <div class="pulse-title">Your delivery, <span style="background:linear-gradient(135deg,var(--accent),var(--accent-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">your rules.</span></div>
+        <div class="pulse-desc">Set your own rates by country, region, and district. Most sellers deliver same-day within 2 hours in Mogadishu.</div>
+        <div class="zone-list">
+          <div class="zone">
+            <div class="zone-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg></div>
+            <div class="zone-name">National</div>
+            <div class="zone-price">You set the rate</div>
+            <div class="zone-time">Your timeline</div>
+          </div>
+          <div class="zone" style="margin-left:1rem">
+            <div class="zone-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div class="zone-name">Region</div>
+            <div class="zone-price">Custom per zone</div>
+            <div class="zone-time">1-2 days typical</div>
+          </div>
+          <div class="zone" style="margin-left:2rem">
+            <div class="zone-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M9 22V12h6v10"/></svg></div>
+            <div class="zone-name">District</div>
+            <div class="zone-price" style="color:var(--emerald)">FREE or custom</div>
+            <div class="zone-time">Most: 2hrs</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- F10: Support -->
+      <div class="pulse-card" id="support">
+        <div class="section-rule"><span class="section-tag">Feature 10</span></div>
+        <div class="pulse-title">Always-on support. <span style="background:linear-gradient(135deg,#A78BFA,#7C3AED);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Zero extra staff.</span></div>
+        <div class="pulse-desc">AI chatbot or WhatsApp redirect — pick the mode that fits your store.</div>
+        <div class="support-list">
+          <div class="sup-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="3"/></svg>
+            <div><div class="sup-name">AI Chatbot</div><div class="sup-desc">Live chat widget answers 24/7. FAQs, order status, product questions.</div></div>
+          </div>
+          <div class="sup-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+            <div><div class="sup-name">WhatsApp Inbox</div><div class="sup-desc">Receive and reply to messages inside your dashboard.</div></div>
+          </div>
+          <div class="sup-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+            <div><div class="sup-name">Reviews & Ratings</div><div class="sup-desc">Manage product reviews. Social proof on your terms.</div></div>
+          </div>
+          <div class="sup-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+            <div><div class="sup-name">Real-Time Notifications</div><div class="sup-desc">Instant alerts for every order, payment, and event.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     ACT 5 — THE CLOSE
+     ════════════════════════════════════════ -->
+
+<!-- Editorial break -->
+<div class="editorial-break"><span>Built for those who sell with influence.</span></div>
+
+<!-- Pricing -->
+<section class="pricing-sec" id="pricing">
+  <div class="wrap">
+    <div class="pricing-header reveal">
+      <div class="section-rule" style="justify-content:center"><span class="section-tag">Pricing</span></div>
+      <h2 class="h2">Simple pricing.<br><em>Massive value.</em></h2>
+      <p class="body-txt" style="margin:.875rem auto 0;text-align:center;max-width:440px">Start free. Scale without surprises. Every plan includes multi-store, analytics, and social tracking.</p>
+    </div>
+    <div class="pricing-grid reveal-scale">
+      <div class="pc">
+        <div class="pc-tag">Starter</div>
+        <div class="pc-name">Creator</div>
+        <div class="pc-price"><sup>$</sup>0<sub>/month</sub></div>
+        <div class="pc-desc">Everything you need to launch your first store and start making sales today.</div>
+        <div class="pc-feats">
+          <div class="pc-feat"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>1 Store, custom domain</div>
+          <div class="pc-feat"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Basic analytics</div>
+          <div class="pc-feat"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Social traffic tracking</div>
+          <div class="pc-feat"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>3 premium themes</div>
+          <div class="pc-feat"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Order management</div>
+        </div>
+        <button class="pc-cta ghost">Start for Free</button>
+      </div>
+      <div class="pc feat">
+        <div class="pc-tag hot">Most Popular</div>
+        <div class="pc-name">Influencer</div>
+        <div class="pc-price"><sup>$</sup>49<sub>/month</sub></div>
+        <div class="pc-desc">For creators serious about building a multi-store empire and scaling revenue.</div>
+        <div class="pc-feats">
+          <div class="pc-feat"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Unlimited stores + domains</div>
+          <div class="pc-feat"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>All 7 premium themes</div>
+          <div class="pc-feat"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>SMS + WhatsApp marketing</div>
+          <div class="pc-feat"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Affiliate network tools</div>
+          <div class="pc-feat"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Flash sales & coupons</div>
+          <div class="pc-feat"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Fast payouts</div>
+          <div class="pc-feat"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>AI chatbot support</div>
+          <div class="pc-feat"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Team & staff management</div>
+        </div>
+        <button class="pc-cta solid">Launch My Empire</button>
+      </div>
+      <div class="pc">
+        <div class="pc-tag">Enterprise</div>
+        <div class="pc-name">Empire</div>
+        <div class="pc-price" style="font-size:clamp(2rem,3.5vw,2.5rem)">Custom</div>
+        <div class="pc-desc">For agencies, large influencer networks, and brands managing hundreds of stores.</div>
+        <div class="pc-feats">
+          <div class="pc-feat"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Everything in Influencer</div>
+          <div class="pc-feat"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>White-label platform</div>
+          <div class="pc-feat"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Custom payment gateways</div>
+          <div class="pc-feat"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Dedicated account manager</div>
+          <div class="pc-feat"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>SLA uptime guarantee</div>
+          <div class="pc-feat"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Inventory & procurement</div>
+          <div class="pc-feat"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>WhatsApp Inbox per store</div>
+        </div>
+        <button class="pc-cta ghost">Talk to Sales</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testi-sec" id="testimonials">
+  <div class="wrap">
+    <div class="testi-header reveal">
+      <div class="section-rule" style="justify-content:center"><span class="section-tag">Social Proof</span></div>
+      <h2 class="h2">Influencers who<br><em>switched. And won.</em></h2>
+    </div>
+    <div class="testi-carousel reveal d1" id="testi-carousel">
+      <div class="testi-slide active" data-slide="0">
+        <div class="testi-quote">"I went from one store to four in a week. Each one has its own domain and vibe. My audience loves it and so does my bank account."</div>
+        <div class="testi-author">
+          <div class="testi-av" style="background:linear-gradient(135deg,#7B4FF0,#D946EF)">NS</div>
+          <div><div class="testi-name">@NuurahShops</div><div class="testi-handle">TikTok &middot; 840K followers</div></div>
+        </div>
+        <div class="testi-result">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+          $31,200 in first 30 days
+        </div>
+      </div>
+      <div class="testi-slide" data-slide="1">
+        <div class="testi-quote">"The social tracking showed TikTok converts 3x better than Instagram for my niche. Shifted my strategy and doubled revenue in one month."</div>
+        <div class="testi-author">
+          <div class="testi-av" style="background:linear-gradient(135deg,#f59e0b,#ef4444)">SG</div>
+          <div><div class="testi-name">@SuadaGlow</div><div class="testi-handle">Instagram &middot; 1.2M followers</div></div>
+        </div>
+        <div class="testi-result">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+          Revenue doubled in 30 days
+        </div>
+      </div>
+      <div class="testi-slide" data-slide="2">
+        <div class="testi-quote">"Flash sale + SMS broadcast = $4,200 in 2 hours. I sent the message, went for lunch, came back to a full order queue."</div>
+        <div class="testi-author">
+          <div class="testi-av" style="background:linear-gradient(135deg,#ec4899,#db2777)">CB</div>
+          <div><div class="testi-name">@CabdiBuilds</div><div class="testi-handle">Instagram &middot; 380K followers</div></div>
+        </div>
+        <div class="testi-result">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+          $4,200 in 2 hours
+        </div>
+      </div>
+      <div class="testi-slide" data-slide="3">
+        <div class="testi-quote">"I was on Shopify. Switched to Tocktify because it actually understands what influencers need. Multi-store changed everything."</div>
+        <div class="testi-author">
+          <div class="testi-av" style="background:linear-gradient(135deg,#0ea5e9,#0284c7)">RC</div>
+          <div><div class="testi-name">@RuntiCreates</div><div class="testi-handle">TikTok &middot; 2.1M followers</div></div>
+        </div>
+        <div class="testi-result">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+          Moved $180K/yr of revenue here
+        </div>
+      </div>
+    </div>
+    <div class="testi-dots" id="testi-dots">
+      <div class="testi-dot active" data-dot="0"></div>
+      <div class="testi-dot" data-dot="1"></div>
+      <div class="testi-dot" data-dot="2"></div>
+      <div class="testi-dot" data-dot="3"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Final CTA -->
+<section class="cta-sec">
+  <div class="cta-glow"></div>
+  <div class="wrap cta-inner reveal">
+    <div class="cta-eye">No credit card required</div>
+    <h2 class="cta-h">Ready to build<br><em>your empire?</em></h2>
+    <p class="cta-sub">Thousands of social sellers have already launched their stores on Tocktify. Your first store is free — and ready in minutes.</p>
+    <div class="cta-btns">
+      <a href="#pricing" class="btn-a" style="font-size:.95rem;padding:.9rem 2rem">
+        Launch My Store — Free
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#stores" class="btn-b" style="font-size:.95rem;padding:.9rem 2rem">See the Platform</a>
+    </div>
+    <div class="cta-note">
+      <span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>No credit card</span>
+      <span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Launch in minutes</span>
+      <span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Cancel anytime</span>
+      <span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>98% uptime SLA</span>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     FOOTER
+     ════════════════════════════════════════ -->
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <a href="#" class="footer-logo">
+          <img src="LOGO4.png" alt="Tocktify" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+          <span class="footer-logo-ico" style="display:none">
+            <svg viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 5.5h10l-1.2 6H3.7l-1.2-6z"/><path d="M5 5.5V4a2.5 2.5 0 015 0v1.5"/></svg>
+          </span>
+          <span class="footer-brand-txt">Tocktify</span>
+        </a>
+        <p class="footer-desc">The social commerce platform built for influencers and online sellers. Launch unlimited branded stores.</p>
+        <div class="footer-credit">Built by Keyd Solutions</div>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="#stores">Multi-Store</a></li>
+          <li><a href="#design">Design Studio</a></li>
+          <li><a href="#analytics">Social Analytics</a></li>
+          <li><a href="#marketing">Marketing Suite</a></li>
+          <li><a href="#payouts">Fast Payouts</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Features</h4>
+        <ul>
+          <li><a href="#affiliate">Affiliate Network</a></li>
+          <li><a href="#">Flash Sales</a></li>
+          <li><a href="#livepulse">Live Pulse</a></li>
+          <li><a href="#shipping">Shipping Zones</a></li>
+          <li><a href="#support">AI Support</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-btm">
+      <div class="footer-copy">&copy; 2025 Tocktify &middot; Built by Keyd Solutions. All rights reserved.</div>
+      <div class="footer-socials">
+        <a href="#" class="fsoc" aria-label="X / Twitter"><svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        <a href="#" class="fsoc" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg></a>
+        <a href="#" class="fsoc" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9a6.33 6.33 0 00-.79-.05A6.34 6.34 0 003.15 15.3a6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.34-6.34V9.05a8.18 8.18 0 004.8 1.54V7.14a4.85 4.85 0 01-1.04-.45z"/></svg></a>
+        <a href="#" class="fsoc" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13"><path d="M21.543 6.498C22 8.28 22 12 22 12s0 3.72-.457 5.502c-.254.985-.997 1.76-1.938 2.022C17.896 20 12 20 12 20s-5.893 0-7.605-.476c-.945-.266-1.687-1.04-1.938-2.022C2 15.72 2 12 2 12s0-3.72.457-5.502c.254-.985.997-1.76 1.938-2.022C6.107 4 12 4 12 4s5.896 0 7.605.476c.945.266 1.687 1.04 1.938 2.022zM10 15.5l6-3.5-6-3.5v7z"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── Scroll progress + nav ──
+const bar = document.getElementById('bar');
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  const p = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight) * 100;
+  bar.style.width = p + '%';
+  nav.classList.toggle('on', window.scrollY > 20);
+}, { passive: true });
+
+// ── Reveal on scroll ──
+const ro = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal,.reveal-scale').forEach(el => ro.observe(el));
+
+// ── Count up (stats) ──
+function countUp(el) {
+  const target = parseInt(el.dataset.count);
+  if (!target) return;
+  const dur = 2000, start = performance.now();
+  const tick = now => {
+    const p = Math.min((now - start) / dur, 1);
+    const e = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.round(e * target).toLocaleString();
+    if (p < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+const co = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting && !e.target.dataset.counted) {
+      e.target.dataset.counted = '1';
+      const numEl = e.target.querySelector('[data-count]') || (e.target.dataset.count ? e.target : null);
+      if (numEl) countUp(numEl);
+    }
+  });
+}, { threshold: 0.4 });
+document.querySelectorAll('.stat-num[data-count], .stat-num .hi[data-count]').forEach(el => co.observe(el));
+// Also observe parent .stat for .hi spans
+document.querySelectorAll('.stat').forEach(s => {
+  const hi = s.querySelector('.hi[data-count]');
+  if (hi) {
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting && !hi.dataset.counted) {
+          hi.dataset.counted = '1'; countUp(hi);
+        }
+      });
+    }, { threshold: 0.4 });
+    obs.observe(s);
+  }
+});
+
+// ── Social bars animation ──
+const bo = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      document.querySelectorAll('.ch-fill').forEach(b => b.style.width = b.dataset.width + '%');
+      bo.disconnect();
+    }
+  });
+}, { threshold: 0.3 });
+const chart = document.getElementById('social-chart');
+if (chart) bo.observe(chart);
+
+// ── Payout counter (Flow Trio) ──
+function animatePayEl(el) {
+  const target = 18420, dur = 1800, start = performance.now();
+  const tick = now => {
+    const p = Math.min((now - start) / dur, 1);
+    const e = 1 - Math.pow(1 - p, 3);
+    el.textContent = '$' + Math.round(e * target).toLocaleString();
+    if (p < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+function animatePay() { const el = document.getElementById('pay-counter-b'); if (el) animatePayEl(el); }
+const po = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { animatePay(); po.disconnect(); }
+  });
+}, { threshold: 0.4 });
+const pel = document.getElementById('pay-counter-b');
+if (pel) po.observe(pel);
+
+// ── Countdown ──
+let secs = 3 * 3600 + 47 * 60 + 22;
+const pad = n => String(n).padStart(2, '0');
+setInterval(() => {
+  if (secs <= 0) return; secs--;
+  const h = document.getElementById('cd-h'), m = document.getElementById('cd-m'), s = document.getElementById('cd-s');
+  if (h) h.textContent = pad(Math.floor(secs / 3600));
+  if (m) m.textContent = pad(Math.floor(secs % 3600 / 60));
+  if (s) s.textContent = pad(secs % 60);
+}, 1000);
+
+// ── Live orders feed ──
+const orders = [
+  { name: 'Zamzam H. — Ubax Beauty', store: 'ubaxbeauty.store · Paid', amt: '$64.00', via: 'EVC Plus' },
+  { name: 'Bile O. — Xarir Phones', store: 'xarirphones.com · Paid', amt: '$190.00', via: 'eDahab' },
+  { name: 'Dalmar W. — Macaan Bites', store: 'macaanbites.com · Delivered', amt: '$48.50', via: 'Zaad' },
+  { name: 'Najma S. — Glow Somali', store: 'glowsomali.com · Paid', amt: '$312.00', via: 'Premier Wallet' },
+  { name: 'Idil T. — Gadget Muqdisho', store: 'gadgetmuqdisho.com · Paid', amt: '$29.00', via: 'EVC Plus' },
+  { name: 'Rahma G. — Qarni Fits', store: 'qarnifits.com · Paid', amt: '$820.00', via: 'Sahal' },
+  { name: 'Aisha D. — Ubax Beauty', store: 'ubaxbeauty.store · Paid', amt: '$156.00', via: 'Jeeb' },
+  { name: 'Farah J. — Xarir Phones', store: 'xarirphones.com · Paid', amt: '$445.00', via: 'eDahab' },
+];
+let oi = 0;
+const feed = document.getElementById('feed-b');
+setInterval(() => {
+  if (!feed) return;
+  const o = orders[oi++ % orders.length];
+  const d = document.createElement('div');
+  d.className = 'ord';
+  d.innerHTML = `<div class="ord-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 01-8 0"/></svg></div><div><div class="ord-name">${o.name}</div><div class="ord-store">${o.store}</div></div><div class="ord-r"><div class="ord-amt">${o.amt}</div><div class="ord-t">via ${o.via}</div></div>`;
+  feed.insertBefore(d, feed.firstChild);
+  while (feed.children.length > 5) feed.removeChild(feed.lastChild);
+}, 3500);
+
+// ── Rotating bank SMS deposits ──
+const smsDeposits = [
+  { amt: '1,780.00', ref: '30752245012', tix: '499901288', date: '04-05-2026' },
+  { amt: '4,560.00', ref: '30752258734', tix: '499907441', date: '04-06-2026' },
+  { amt: '620.00', ref: '30752271390', tix: '499913605', date: '04-07-2026' },
+  { amt: '2,150.00', ref: '30752284018', tix: '499919772', date: '04-08-2026' },
+  { amt: '3,890.00', ref: '30752296645', tix: '499925930', date: '04-09-2026' },
+  { amt: '710.00', ref: '30752309287', tix: '499932104', date: '04-10-2026' },
+];
+let si = 0;
+const smsFeed = document.getElementById('sms-feed');
+setInterval(() => {
+  if (!smsFeed) return;
+  const s = smsDeposits[si++ % smsDeposits.length];
+  const d = document.createElement('div');
+  d.className = 'flow-sms';
+  d.innerHTML = `<div class="flow-sms-amount">${s.amt} USD</div><div class="flow-sms-body">AYAA LAGU WAREEJIYAY KONTADAADA. KANA TIMID Paypoint #EX:1#Biil #REF:${s.ref}</div><div class="flow-sms-meta">Xarunta: HQBRANCH &middot; Tix: ${s.tix} &middot; ${s.date}</div>`;
+  smsFeed.insertBefore(d, smsFeed.firstChild);
+  while (smsFeed.children.length > 4) smsFeed.removeChild(smsFeed.lastChild);
+}, 4000);
+
+// ── Hide TikTok placeholder when video loads ──
+const promoVid = document.querySelector('.tiktok-video');
+const promoPlaceholder = document.querySelector('.tiktok-placeholder');
+if (promoVid && promoPlaceholder) {
+  const hidePlaceholder = () => { if (promoVid.readyState >= 2) promoPlaceholder.style.display = 'none'; };
+  promoVid.addEventListener('canplay', hidePlaceholder);
+  hidePlaceholder();
+}
+
+// ── Cycle TikTok overlay text per influencer segment ──
+const tiktokSegments = [
+  { start: 0,  end: 6,  user: '@ubaxbeauty',      caption: 'New collection just dropped! Link in bio' },
+  { start: 7,  end: 13, user: '@xarirphones',     caption: 'Latest phones just landed! Check the specs' },
+  { start: 14, end: 21, user: '@glowsomali',      caption: 'Glow-up essentials — swipe up to shop' },
+  { start: 21, end: 29, user: '@gadgetmuqdisho',  caption: 'AirPods just restocked! Limited pairs' },
+];
+const tiktokUser = document.querySelector('.tiktok-user');
+const tiktokCaption = document.querySelector('.tiktok-caption');
+if (promoVid && tiktokUser && tiktokCaption) {
+  let lastSegIdx = -1;
+  const updateOverlay = () => {
+    const t = promoVid.currentTime;
+    const seg = tiktokSegments.find(s => t >= s.start && t < s.end) || tiktokSegments[0];
+    const idx = tiktokSegments.indexOf(seg);
+    if (idx !== lastSegIdx) {
+      lastSegIdx = idx;
+      tiktokUser.textContent = seg.user;
+      tiktokCaption.textContent = seg.caption;
+    }
+    requestAnimationFrame(updateOverlay);
+  };
+  requestAnimationFrame(updateOverlay);
+}
+
+// ── Testimonial carousel ──
+let currentSlide = 0;
+const slides = document.querySelectorAll('.testi-slide');
+const dots = document.querySelectorAll('.testi-dot');
+function goToSlide(n) {
+  slides.forEach(s => s.classList.remove('active'));
+  dots.forEach(d => d.classList.remove('active'));
+  currentSlide = n;
+  slides[n].classList.add('active');
+  dots[n].classList.add('active');
+}
+dots.forEach(d => d.addEventListener('click', () => goToSlide(parseInt(d.dataset.dot))));
+setInterval(() => goToSlide((currentSlide + 1) % slides.length), 5000);
+</script>
+</body>
+</html>
